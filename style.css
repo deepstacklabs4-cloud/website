@@ -120,3 +120,7 @@ h1{font-size:52px;line-height:1.06;margin:0 0 22px}
   .band{padding:60px 0}
   .beta-foot{grid-column:1}
 }
+
+/* keep the felt colors when printing or saving as PDF */
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{.site-header{position:static}}
