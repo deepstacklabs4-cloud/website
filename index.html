@@ -8,102 +8,112 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1B5E3B">
+<meta name="theme-color" content="#0f1f17">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="home">
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Deep Stack Labs</a>
-    <nav><a href="/#features">Features</a><a href="/#beta">Join the beta</a><a href="/privacy">Privacy</a><a href="/#contact">Contact</a></nav>
+    <nav><a href="/#features">The app</a><a href="/privacy">Privacy</a><a href="/#contact">Contact</a><a class="nav-cta" href="/#beta">Join the beta</a></nav>
   </div>
 </header>
 
 <main>
 <section class="hero">
   <div class="wrap hero-grid">
-    <img class="app-icon" src="/apple-touch-icon.png" alt="Table Reads app icon" width="96" height="96">
-    <div>
-      <p class="eyebrow">An Android app for live poker players</p>
-      <h1>Table Reads: Live Poker Notes</h1>
-      <p class="lead">Remember the players at your table. Tag a player, jot a quick note, and your reads are waiting the next time you sit down with them.</p>
+    <div class="hero-copy">
+      <p class="kicker">Table Reads: Live Poker Notes</p>
+      <h1>I kept forgetting who<br>the guy in seat&nbsp;4 was.</h1>
+      <p class="story">I play live poker. Every week I'd sit down with a regular I knew I had a read on, and the read was gone. Typing into my phone's notes app between hands was clunky, and I almost never knew anyone's name anyway.</p>
+      <p class="story">So I made an app for it. Tap a seat, tag the player, jot a note. Next time they sit down, your reads are already there.</p>
       <div class="hero-actions">
-        <a class="button" href="/#beta">Join the beta</a>
-        <p class="status"><span class="dot" aria-hidden="true"></span>Free · Android · in closed testing</p>
+        <a class="button" href="/#beta">Join the free beta</a>
+        <span class="aside">Android · no account · no ads</span>
       </div>
     </div>
+    <figure class="phone phone-hero">
+      <img src="/img/table.webp" alt="The Table screen: an eight-seat poker table with players tagged TAG, FISH, REG, LAG and more" width="600" height="1290">
+    </figure>
   </div>
 </section>
 
-<section id="features" class="section">
+<section id="features" class="band">
   <div class="wrap">
-    <h2>As simple or as detailed as you like</h2>
-    <p class="muted intro">The app opens in a simple mode with just quick tags and notes. Turn on the hand recorder, session results, and more only if you want them, and switch them off again any time.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Player tags and notes</h3>
-        <p>Label players as tight, loose, aggressive, and more, and add notes on how they play. Don't know a name? Save them by seat and name them later.</p>
-      </div>
-      <div class="card">
-        <h3>Hand recorder</h3>
-        <p>Record a hand street by street, with bet sizes in big blinds, board cards, and showdowns, then review a clear summary afterward.</p>
-      </div>
-      <div class="card">
-        <h3>Session results</h3>
-        <p>Track buy-ins, rebuys, cash-outs, stakes, and locations, and see how you are doing per hour.</p>
-      </div>
-      <div class="card">
-        <h3>Your own range charts</h3>
-        <p>Build, color, and save your own preflop range charts by position and situation, and pull them up at the table.</p>
-      </div>
-      <div class="card">
-        <h3>Share hands and sessions</h3>
-        <p>Share a hand, session, or player as a forum-style hand history, or as a ready-made AI prompt (review my play, find my leaks, profile a player) to paste into any AI chat. Names are swapped for Hero, Villain, and positions. There is no AI inside the app.</p>
-      </div>
-      <div class="card">
-        <h3>Seven languages</h3>
-        <p>Use the app in English, Spanish, Portuguese, German, French, Italian, or Vietnamese. Pick your language any time under More.</p>
+    <div class="row">
+      <figure class="phone phone-tilt-left">
+        <img src="/img/seat.webp" alt="Tapping a seat opens a quick note box with tags like 3-bet, Overvalues and Bluff, plus player types" width="600" height="1290" loading="lazy">
+      </figure>
+      <div class="row-copy">
+        <p class="note-card">Seat 1, red cap. 3-bets A5s from the BB. Called down with K7 on a K-high board.</p>
+        <h2>Notes as fast as you can type them</h2>
+        <p>Don't know a name? Save them as “Seat 5” and name them later. Pick a type like nit, station or LAG, and add a line about what you saw. That's it.</p>
+        <p>The app starts in a simple mode with just seats, tags and notes. Everything else is optional, and you can switch it off again.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section alt">
-  <div class="wrap privacy-note">
+<section class="band band-dark">
+  <div class="wrap">
+    <div class="row row-flip">
+      <div class="row-copy">
+        <h2>Want more? Turn it on.</h2>
+        <ul class="extras">
+          <li><b>Hand recorder.</b> Street by street, sizes in big blinds, board and showdown cards.</li>
+          <li><b>Sessions.</b> Buy-ins, cash-outs, stakes, locations, and how you're doing per hour.</li>
+          <li><b>Range charts.</b> Build and color your own, then pull them up at the table.</li>
+          <li><b>Stealth screen.</b> Dims everything so it's less obvious what you're doing.</li>
+        </ul>
+      </div>
+      <figure class="phone phone-tilt-right">
+        <img src="/img/record.webp" alt="The hand recorder on the flop, with street tabs and the action log" width="600" height="1290" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="row">
+      <figure class="phone phone-tilt-left">
+        <img src="/img/share.webp" alt="The Share hand sheet with Forum post, AI: review my play, AI: their likely hands and Plain text options" width="600" height="1290" loading="lazy">
+      </figure>
+      <div class="row-copy">
+        <h2>Ask about a hand</h2>
+        <p>Share any hand, session or player as a forum-style hand history, or as a ready-made question for an AI chat: review my play, find my leaks, or profile this player.</p>
+        <p>Names get swapped for Hero, Villain and positions before anything leaves your phone. There's no AI inside the app. You paste it wherever you like.</p>
+        <p class="langs"><span>English</span><span>Español</span><span>Português</span><span>Deutsch</span><span>Français</span><span>Italiano</span><span>Tiếng Việt</span></p>
+        <p class="small">Pick your language any time under More.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy-strip">
+  <div class="wrap">
+    <p><b>Your reads stay on your phone.</b> No account, no ads, no tracking. Backups only go where you send them. <a href="/privacy">Privacy policy</a></p>
+  </div>
+</section>
+
+<section id="beta" class="beta">
+  <div class="wrap beta-grid">
     <div>
-      <h2>Your reads stay on your phone</h2>
-      <p>No account to make, no ads, and no tracking. Everything you enter is stored on your own device, and backups only go where you choose to send them.</p>
+      <h2>Join the beta</h2>
+      <p>It's free, Android only for now, and in closed testing on Google Play. Two steps:</p>
     </div>
-    <a class="button" href="/privacy">Read the privacy policy</a>
-  </div>
-</section>
-
-<section id="beta" class="section">
-  <div class="wrap">
-    <h2>Join the beta</h2>
-    <p class="muted intro">Table Reads is free and in closed testing on Google Play for Android phones. Joining takes two quick steps.</p>
     <ol class="steps">
-      <li>
-        <div>
-          <h3>Join the testers group</h3>
-          <p>Open the <a href="https://groups.google.com/g/table-reads-testers">Table Reads testers group</a> and tap <b>Join group</b>.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>Opt in and install</h3>
-          <p>Open the <a href="https://play.google.com/apps/testing/com.deepstacklabs.tablereads">testing opt-in page</a> with the same Google account, tap <b>Become a tester</b>, then install Table Reads from Google Play.</p>
-        </div>
-      </li>
+      <li>Join the <a href="https://groups.google.com/g/table-reads-testers">Table Reads testers group</a>. Tap <b>Join group</b>.</li>
+      <li>Open the <a href="https://play.google.com/apps/testing/com.deepstacklabs.tablereads">testing opt-in page</a> with the same Google account, tap <b>Become a tester</b>, then install from Google Play.</li>
     </ol>
-    <p class="muted small">Use the Google account that's signed in to the Play Store on your phone. It can take a few minutes after opting in before the app shows up.</p>
+    <p class="small beta-foot">Use the Google account that's on your phone's Play Store. The app can take a few minutes to show up after you opt in.</p>
   </div>
 </section>
 
-<section id="contact" class="section">
+<section id="contact" class="contact">
   <div class="wrap">
-    <h2>Contact</h2>
-    <p>Questions, ideas, or problems? Email <a href="mailto:support@deepstacklabs.com">support@deepstacklabs.com</a>, or tap <b>Send feedback</b> inside the app.</p>
+    <h2>Say hi</h2>
+    <p>Something confusing, missing, or broken? Email <a href="mailto:support@deepstacklabs.com">support@deepstacklabs.com</a> or tap <b>Send feedback</b> in the app. I read everything.</p>
   </div>
 </section>
 </main>
