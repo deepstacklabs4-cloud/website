@@ -82,9 +82,11 @@ h1{font-size:52px;line-height:1.06;margin:0 0 22px}
 .beta h2{font-size:40px}
 .beta p{color:#e7d3cf;margin:0}
 .beta a{color:var(--gold)}
+.beta .button{color:var(--felt-dark)}
 .steps{list-style:none;counter-reset:step;margin:0;padding:0}
 .steps li{counter-increment:step;position:relative;padding:4px 0 22px 58px;font-size:18px;color:#f3e6e2}
 .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--cream);color:var(--maroon);font:700 20px/40px var(--serif);text-align:center;box-shadow:0 0 0 4px rgba(244,232,193,.2)}
+.get-lead{font-size:18px;margin:0 0 22px !important}
 .beta-foot{grid-column:2;color:#c9aaa5 !important}
 
 /* contact */
