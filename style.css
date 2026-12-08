@@ -118,7 +118,8 @@ h1{font-size:52px;line-height:1.06;margin:0 0 22px}
   h2{font-size:28px}
   .story{font-size:17px}
   .phone{max-width:250px}
-  .phone-hero{margin-bottom:0;transform:rotate(3deg)}
+  .phone,.phone-hero,.phone-tilt-left,.phone-tilt-right{transform:none}
+  .phone-hero{margin-bottom:0}
   .band{padding:60px 0}
   .beta-foot{grid-column:1}
 }
