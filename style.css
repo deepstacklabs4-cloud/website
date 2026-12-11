@@ -59,6 +59,7 @@ h1{font-size:52px;line-height:1.06;margin:0 0 22px}
 .row-flip{grid-template-columns:1.2fr .8fr}
 .row-copy{max-width:31em}
 .row-copy p{color:var(--muted);margin:0 0 14px}
+.row-copy code{font:600 .92em/1 ui-monospace,Menlo,Consolas,monospace;color:var(--cream);background:rgba(244,232,193,.1);padding:2px 6px;border-radius:5px;white-space:nowrap}
 .note-card{
   display:inline-block;margin:0 0 26px !important;padding:16px 20px 16px 22px;max-width:22em;
   background:var(--cream);color:#3a2f1a !important;font:italic 18px/1.45 var(--serif);
