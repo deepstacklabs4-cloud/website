@@ -1,0 +1,16 @@
+{
+  "name": "table-reads-web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.20",
+    "@babel/preset-env": "^7.29.20",
+    "acorn": "^8.19.2",
+    "core-js": "^3.51.0",
+    "esbuild": "^0.28.2",
+    "preact": "^10.29.8"
+  }
+}
