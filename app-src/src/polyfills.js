@@ -1,0 +1,21 @@
+// Only what Safari 9 (iOS 9.3) lacks and this app uses.
+import 'core-js/es/array/find';
+import 'core-js/es/array/find-index';
+import 'core-js/es/array/includes';
+import 'core-js/es/array/from';
+import 'core-js/es/array/fill';
+import 'core-js/es/array/iterator';
+import 'core-js/es/object/assign';
+import 'core-js/es/object/values';
+import 'core-js/es/object/entries';
+import 'core-js/es/string/includes';
+import 'core-js/es/string/starts-with';
+import 'core-js/es/string/ends-with';
+import 'core-js/es/string/repeat';
+import 'core-js/es/string/pad-start';
+import 'core-js/es/string/pad-end';
+import 'core-js/es/number/is-nan';
+import 'core-js/es/promise';
+import 'core-js/es/symbol';
+import 'core-js/es/map';
+import 'core-js/es/set';

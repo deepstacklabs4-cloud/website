@@ -1,0 +1,18 @@
+CACHE MANIFEST
+# caedd8abfb
+CACHE:
+app.js
+app.css
+manifest.webmanifest
+icon-192.png
+icon-512.png
+apple-touch-icon.png
+i18n/de.json
+i18n/es.json
+i18n/fr.json
+i18n/it.json
+i18n/pt.json
+i18n/vi.json
+
+NETWORK:
+*
