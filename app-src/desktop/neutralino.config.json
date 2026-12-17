@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
+  "applicationId": "com.deepstacklabs.tablereads.desktop",
+  "applicationName": "Table Reads",
+  "author": "Deep Stack Labs",
+  "description": "Table Reads: live poker notes",
+  "copyright": "Copyright © 2026 Deep Stack Labs",
+  "version": "0.1.0",
+  "defaultMode": "window",
+  "port": 52381,
+  "documentRoot": "/www/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "tokenSecurity": "one-time",
+  "logging": { "enabled": false, "writeToLogFile": false },
+  "nativeAllowList": [
+    "app.exit",
+    "os.showSaveDialog",
+    "os.showOpenDialog",
+    "os.open",
+    "filesystem.readFile",
+    "filesystem.writeFile"
+  ],
+  "globalVariables": {},
+  "modes": {
+    "window": {
+      "title": "Table Reads",
+      "width": 430,
+      "height": 860,
+      "minWidth": 320,
+      "minHeight": 480,
+      "center": true,
+      "resizable": true,
+      "exitProcessOnClose": false,
+      "enableInspector": false,
+      "icon": "/www/icon-512.png"
+    }
+  },
+  "cli": {
+    "binaryName": "TableReads",
+    "resourcesPath": "/www/",
+    "extensionsPath": "/extensions/",
+    "clientLibrary": "/www/neutralino.js",
+    "binaryVersion": "6.5.0",
+    "clientVersion": "6.5.0"
+  }
+}
