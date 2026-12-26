@@ -1,3 +1,4 @@
+import { isDesktop } from './desktop';
 import { h } from 'preact';
 import { useState } from 'preact/hooks';
 import { t, languages, currentLang } from './i18n';
@@ -6,7 +7,10 @@ import { Btn, Chip, Hint, Section, TopBar, Field, Dialog, Switch, toast, currenc
 import { CopyBox, PasteBox } from './files';
 import { ColorsPage } from './ranges';
 
-export const VERSION = '0.1 (web)';
+export const VERSION = isDesktop ? '0.1 (desktop)' : '0.1 (web)';
+// Chrome and Edge offer their own install prompt; keep it for the Install button.
+let installPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
 export const NavChoices = ['ranges', 'hands', 'players', 'sessions', 'practice'];
 export const navLabel = k => ({ ranges: 'Ranges', hands: 'Hands', players: 'Players', sessions: 'Sessions', practice: 'Practice', table: 'Table', more: 'More' })[k] || k;
 export function navAvailable(k) {
@@ -34,7 +38,7 @@ export function MoreScreen({ go }) {
       {row('Money', '#/more/money')}
       {row('Language', '#/more/language')}
       <Section>Help</Section>
-      {row('Add to Home Screen', '#/more/install')}
+      {isDesktop ? null : row('Install the app (phone or computer)', '#/more/install')}
       {row('How to use it', '#/more/help')}
       {row('Send feedback', '#/more/feedback')}
       {row('About', '#/more/about')}
@@ -83,7 +87,7 @@ function BackupPage({ back }) {
   const [erase, setErase] = useState(false);
   const stamp = new Date().toISOString().slice(0, 10);
   return <div class="screen"><TopBar title="Backup" back={back} /><div class="content">
-    <Hint>Everything is saved in this browser on this device. It's the same backup file as the Table Reads Android app, so you can move your notes between them.</Hint>
+    <Hint>{isDesktop ? 'Everything is saved on this computer.' : 'Everything is saved in this browser on this device.'} It's the same backup file as the Table Reads Android app, so you can move your notes between them.</Hint>
     {saveError === 'private' ? <Hint cls="warn mt-s">This browser is in Private mode, so nothing can be saved. Turn off Private Browsing in Safari.</Hint> : null}
     {saveError === 'full' ? <Hint cls="warn mt-s">This browser is out of space for Table Reads. Make a backup now, then delete old hands.</Hint> : null}
     <Section>Make a backup</Section>
@@ -143,7 +147,7 @@ function LanguagePage({ back }) {
 }
 
 function InstallPage({ back }) {
-  return <div class="screen"><TopBar title="Add to Home Screen" back={back} /><div class="content">
+  return <div class="screen"><TopBar title="Install the app" back={back} /><div class="content">
     <p>{t('Put Table Reads on your Home Screen so it opens like an app, full screen, and works with no signal.')}</p>
     <Section>iPhone, iPad or iPod (Safari)</Section>
     <ol class="steps">
@@ -153,6 +157,15 @@ function InstallPage({ back }) {
     </ol>
     <Section>Android (Chrome)</Section>
     <ol class="steps"><li>{t('Tap ⋮ at the top right.')}</li><li>{t('Tap "Add to Home screen" or "Install app".')}</li></ol>
+    <Section>Mac or Windows computer (Chrome or Edge)</Section>
+    {installPrompt ? <Btn cls="mt-s" onClick={() => { installPrompt.prompt(); installPrompt = null; }}>Install on this computer</Btn> : null}
+    <ol class="steps">
+      <li>{t('Open deepstacklabs.com/app in Chrome or Microsoft Edge.')}</li>
+      <li>{t('Click the install icon at the right end of the address bar (a small screen with a down arrow). Or open the ⋮ menu and pick "Install Table Reads" (in Chrome it can be under "Cast, save and share").')}</li>
+      <li>{t('Click Install. Table Reads opens in its own window, gets an icon in your Dock, Start menu or Applications, and works with no internet.')}</li>
+    </ol>
+    <Hint>On a Mac with Safari 17 or newer: File → Add to Dock.</Hint>
+    <p class="mt-s">{t('Or download the Mac or Windows app:')} <a href="/#desktop">deepstacklabs.com/#desktop</a></p>
     <Hint cls="mt">Important: the Home Screen app keeps its own notes, separate from the Safari tab. Pick one and stick with it, or move your notes with a backup (More → Backup).</Hint>
   </div></div>;
 }
@@ -208,8 +221,8 @@ function AboutPage({ back }) {
   return <div class="screen"><TopBar title="About" back={back} /><div class="content">
     <p><b>{'Table Reads ' + VERSION}</b> · Deep Stack Labs</p>
     <p>{t('A notebook for live poker: reads on players, hand histories, sessions and your own range charts.')}</p>
-    <p>{t('The web version saves everything in this browser. There are no accounts and nothing is sent to us, except feedback you choose to send.')}</p>
+    <p>{isDesktop ? t('The desktop version saves everything on this computer. There are no accounts and nothing is sent to us, except feedback you choose to send.') : t('The web version saves everything in this browser. There are no accounts and nothing is sent to us, except feedback you choose to send.')}</p>
     <p><a href="/privacy">{t('Privacy policy')}</a> · <a href="/">deepstacklabs.com</a></p>
-    <Hint>Open-source: Preact (MIT), core-js (MIT).</Hint>
+    <Hint>{isDesktop ? "Open-source: Preact (MIT), core-js (MIT), Neutralinojs (MIT)." : "Open-source: Preact (MIT), core-js (MIT)."}</Hint>
   </div></div>;
 }

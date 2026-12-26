@@ -2,11 +2,16 @@ import { h } from 'preact';
 import { useRef, useState } from 'preact/hooks';
 import { t } from './i18n';
 import { Btn, Hint, toast } from './ui';
+import { isDesktop, desktopSave, desktopOpen } from './desktop';
 
-export const canDownload = (() => { try { return 'download' in document.createElement('a') && typeof Blob !== 'undefined' && !!(window.URL && URL.createObjectURL); } catch (e) { return false; } })();
+export const canDownload = isDesktop || (() => { try { return 'download' in document.createElement('a') && typeof Blob !== 'undefined' && !!(window.URL && URL.createObjectURL); } catch (e) { return false; } })();
 export const canShare = !!(navigator.share);
 
 export function download(text, fileName, mime) {
+  if (isDesktop) {
+    desktopSave(text, fileName).then(p => { if (p) toast('Saved.'); }, () => toast("Couldn't save the file."));
+    return;
+  }
   const blob = new Blob([text], { type: mime || 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -36,6 +41,10 @@ export function shareText(text, title) {
 
 /** Opens the file picker for a text file (not on iOS 9, which can only pick photos). */
 export function pickTextFile(onText) {
+  if (isDesktop) {
+    desktopOpen().then(f => { if (f) onText(f.text, f.name); }, () => toast("Couldn't read that file."));
+    return;
+  }
   const input = document.createElement('input');
   input.type = 'file';
   input.accept = '.json,.txt,.csv,application/json,text/plain,text/csv';
